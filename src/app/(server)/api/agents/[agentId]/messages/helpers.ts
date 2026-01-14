@@ -4,9 +4,28 @@ import { LettaMessageUnion } from '@letta-ai/letta-client/api'
 export function filterMessages(messages: LettaMessageUnion[]) {
   const MESSAGE_TYPES_TO_HIDE = [MESSAGE_TYPE.SYSTEM_MESSAGE]
 
-  return (
-    messages
-      .filter((message: any) => {
+  const getMessageTimeMs = (message: LettaMessageUnion): number => {
+    const m = message as unknown as {
+      date?: string | number
+      created_at?: string
+      createdAt?: string
+    }
+    const raw = m.date ?? m.created_at ?? m.createdAt
+
+    if (typeof raw === 'number') {
+      return raw
+    }
+
+    if (typeof raw === 'string') {
+      const t = Date.parse(raw)
+      return Number.isFinite(t) ? t : 0
+    }
+
+    return 0
+  }
+
+  return messages
+      .filter((message) => {
         try {
           if (
             message.messageType === MESSAGE_TYPE.USER_MESSAGE &&
@@ -33,7 +52,5 @@ export function filterMessages(messages: LettaMessageUnion[]) {
         }
         return true
       })
-      // @ts-ignore
-      .sort((a, b) => a.date - b.date)
-  )
+      .sort((a, b) => getMessageTimeMs(a) - getMessageTimeMs(b))
 }

@@ -73,4 +73,6 @@ const AgentDetailsTrigger = forwardRef<
   )
 })
 
+AgentDetailsTrigger.displayName = 'AgentDetailsTrigger'
+
 export { AgentDetailsProvider, AgentDetailsTrigger, useAgentDetails }

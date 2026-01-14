@@ -18,7 +18,7 @@ export function ServerError({ onRetry }: ServerErrorProps) {
         <div className="space-y-2">
           <h2 className="text-2xl font-semibold">Unable to connect to Letta server</h2>
           <p className="text-muted-foreground">
-            We couldn't fetch your agents. Please ensure the Letta server is running and try again.
+            We could not fetch your agents. Please ensure the Letta server is running and try again.
           </p>
         </div>
 

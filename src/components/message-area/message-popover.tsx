@@ -6,7 +6,6 @@ import {
   suggestedChatActions
 } from '@/app/lib/labels'
 import Markdown from 'react-markdown'
-import { ROLE_TYPE } from '@/types'
 
 interface MessagePopoverProps {
   sendMessage: (message: { text: string }) => void
@@ -43,7 +42,7 @@ export const MessagePopover = (props: MessagePopoverProps) => {
               className='cursor-pointer shadow-none hover:bg-accent transition-shadow duration-300'
             >
               <CardHeader>
-                <p className='text-sm font-medium leading-none !font-bold'>
+                <p className='text-sm font-bold leading-none'>
                   {card.title}
                 </p>
                 <CardDescription>{card.description}</CardDescription>

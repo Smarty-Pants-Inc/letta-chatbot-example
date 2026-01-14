@@ -3,7 +3,6 @@
 import { Button } from '@/components/ui/button'
 import { useEffect, useRef } from 'react'
 import { ArrowUpIcon } from 'lucide-react'
-import type { UseChatHelpers } from '@ai-sdk/react'
 import { TEXTBOX_PLACEHOLDER } from '@/app/lib/labels'
 
 interface MessageComposerProps {

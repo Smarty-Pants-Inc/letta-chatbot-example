@@ -7,7 +7,6 @@ import { useIsConnected } from '../hooks/use-is-connected'
 import { useAgents } from '../hooks/use-agents'
 import { ReasoningMessageBlock } from '@/components/ui/reasoning-message'
 import { useReasoningMessage } from '@/components/toggle-reasoning-messages'
-import type { UseChatHelpers } from '@ai-sdk/react'
 import type { UIMessage } from 'ai'
 import { ToolCallMessageBlock } from '@/components/ui/tool-call-message'
 

@@ -15,14 +15,11 @@ import { DefaultChatTransport } from 'ai'
 import { useState } from 'react'
 
 export default function Home() {
-  const agentId = useAgentIdParam()
+  const agentId = useAgentIdParam() ?? ''
+  const hasAgentId = agentId.length > 0
 
   const { isOpen } = useAgentDetails()
   const isMobile = useIsMobile()
-
-  if (!agentId) {
-    return null
-  }
 
   const {
     data: agentMessages,
@@ -32,12 +29,15 @@ export default function Home() {
 
   // Show toast when agent messages fail to load
   useEffect(() => {
+    if (!hasAgentId) {
+      return
+    }
     if (agentMessagesError) {
       toast.error(
         'Failed to load agent messages. Please check your Letta server connection.'
       )
     }
-  }, [agentMessagesError])
+  }, [agentMessagesError, hasAgentId])
 
   const { messages, setMessages, sendMessage, status } = useChat({
     transport: new DefaultChatTransport({
@@ -56,12 +56,19 @@ export default function Home() {
   })
 
   useEffect(() => {
+    if (!hasAgentId) {
+      return
+    }
     if (agentMessages && agentMessages.length > 0 && messages.length === 0) {
       setMessages(agentMessages)
     }
-  }, [agentMessages, setMessages, messages.length])
+  }, [agentMessages, hasAgentId, setMessages, messages.length])
 
   const [input, setInput] = useState('')
+
+  if (!hasAgentId) {
+    return null
+  }
 
   return (
     <div className='flex flex-row flex-1 h-0'>
